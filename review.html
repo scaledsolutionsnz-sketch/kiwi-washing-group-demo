@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Leave a Review | Kiwi Washing Group</title>
+<meta name="description" content="Tell us how we did. Rate your exterior wash with Kiwi Washing Group, Blenheim." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230aa6b8'/%3E%3Cpath d='M16 6c-4 5-6 8-6 11a6 6 0 0012 0c0-3-2-6-6-11z' fill='white'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<nav class="nav scrolled">
+  <a href="index.html" class="brand">
+    <span class="drop"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3c-3.5 4.5-5.5 7.3-5.5 10A5.5 5.5 0 0017.5 13c0-2.7-2-5.5-5.5-10z" fill="white"/></svg></span>
+    Kiwi Washing Group
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="index.html#services">Services</a>
+    <a href="tel:+642044400861" class="btn btn--primary">📞 020 440 0861</a>
+  </div>
+</nav>
+
+<section class="subhero">
+  <div class="wrap">
+    <h1>How did we do?</h1>
+    <p>Your feedback helps us — and helps other Marlborough locals choose with confidence.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="rating-stage">
+      <span class="eyebrow" style="justify-content:center;">Tap your rating</span>
+      <div class="star-picker" id="picker">
+        <button data-v="1" aria-label="1 star">★</button>
+        <button data-v="2" aria-label="2 stars">★</button>
+        <button data-v="3" aria-label="3 stars">★</button>
+        <button data-v="4" aria-label="4 stars">★</button>
+        <button data-v="5" aria-label="5 stars">★</button>
+      </div>
+      <p class="rating-hint" id="hint">Choose 1 to 5 stars</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-bottom" style="border:0;justify-content:center;">
+      <span>© <span id="yr"></span> Kiwi Washing Group · Blenheim · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  // Replace with the real Google review link when live:
+  var GOOGLE_REVIEW_URL = "https://g.page/r/PLACEHOLDER";
+  var picker = document.getElementById("picker");
+  var hint = document.getElementById("hint");
+  var btns = Array.prototype.slice.call(picker.querySelectorAll("button"));
+  btns.forEach(function (b, idx) {
+    b.addEventListener("mouseenter", function () { paint(idx + 1); });
+    b.addEventListener("click", function () {
+      var v = parseInt(b.dataset.v, 10);
+      if (v >= 4) { hint.textContent = "Thanks! Sending you to Google…"; window.location.href = GOOGLE_REVIEW_URL; }
+      else { hint.textContent = "Thanks — let's hear how we can do better."; window.location.href = "private.html?rating=" + v; }
+    });
+  });
+  picker.addEventListener("mouseleave", function () { paint(0); });
+  function paint(n) { btns.forEach(function (b, i) { b.classList.toggle("lit", i < n); }); }
+</script>
+</body>
+</html>
